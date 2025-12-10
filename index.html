@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Froakie_TCG's Store - Pokemon Trading Cards</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🐸 Froakie_TCG's Store</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="index.html" class="active">Store</a></li>
+                        <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                        <li><a href="admin.html">Admin</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Welcome to Froakie_TCG's Store</h2>
+            <p>Your trusted source for authentic Pokemon Trading Cards at the best prices in India</p>
+        </div>
+    </section>
+
+    <!-- Search and Filter -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search for Pokemon cards...">
+                <button id="search-btn">Search</button>
+            </div>
+            <div class="filter-options">
+                <select id="sort-select">
+                    <option value="name-asc">Name (A-Z)</option>
+                    <option value="name-desc">Name (Z-A)</option>
+                    <option value="price-asc">Price (Low to High)</option>
+                    <option value="price-desc">Price (High to Low)</option>
+                    <option value="stock-desc">Stock (High to Low)</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="products-section">
+        <div class="container">
+            <div id="products-grid" class="products-grid">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+            <div id="no-products" class="no-products" style="display: none;">
+                <p>No products found matching your search.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Froakie_TCG's Store</h3>
+                    <p>We are passionate Pokemon TCG collectors and sellers, offering authentic cards at competitive prices. Every card is carefully verified for authenticity and condition.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <p><strong>Email:</strong> froakietcg@gmail.com</p>
+                    <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+                    <p><strong>WhatsApp:</strong> +91 XXXXX XXXXX</p>
+                    <p><strong>Instagram:</strong> @froakie_tcg</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Business Hours</h3>
+                    <p>Monday - Saturday: 10 AM - 8 PM</p>
+                    <p>Sunday: 11 AM - 6 PM</p>
+                    <p>We ship across India!</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Froakie_TCG's Store. All rights reserved.</p>
+                <p>Market prices provided by TCGPlayer and other sources</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <div class="modal-image">
+                    <img id="modal-img" src="" alt="">
+                </div>
+                <div class="modal-details">
+                    <h2 id="modal-name"></h2>
+                    <p id="modal-description"></p>
+                    <div class="price-section">
+                        <div class="store-price">
+                            <span class="label">Our Price:</span>
+                            <span id="modal-price" class="price"></span>
+                        </div>
+                        <div class="market-price">
+                            <span class="label">Market Price:</span>
+                            <span id="modal-market-price" class="price"></span>
+                            <span id="modal-savings" class="savings"></span>
+                        </div>
+                    </div>
+                    <div class="stock-info">
+                        <span id="modal-stock"></span>
+                    </div>
+                    <div class="market-link">
+                        <a id="modal-market-link" href="#" target="_blank" class="btn-secondary">
+                            View on <span id="modal-market-source"></span>
+                        </a>
+                    </div>
+                    <div class="quantity-selector">
+                        <label for="modal-quantity">Quantity:</label>
+                        <input type="number" id="modal-quantity" value="1" min="1">
+                    </div>
+                    <button id="modal-add-to-cart" class="btn-primary">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <style>
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            padding-top: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin: 0.3rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+
+    <script src="js/api-config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/store.js"></script>
+</body>
+</html>
